@@ -1,17 +1,22 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from cruds.crud_empleado import buscar_informacion_de_los_empleados
-from employee_form import EmployeeForm
+from vistas.vistaGestionEmpleados.gestion_empleados import GestionEmpleadosFrame
+from vistas.vistaGestionDepartamento.gestion_departamentos import GestionDepartamentosFrame
+from vistas.vistasGestionProyectos.gestion_proyectos import GestionProyectosFrame
+from vistas.vistasGestionProyectos.vistas_asignaciones import VistaProyectosAsignacionesFrame
+from vistas.vistaIngresoDeTIempo.gestion_ingreso import GestionIngresosDeHorasTrabajadasFrame
+from vistas.vistaGestionInformes.vista_generacion_informes import GeneracionDeInformes
 
 
 class AdminDashboard(ttk.Frame):
 
-    def __init__(self, master, db_manager=None):
+    def __init__(self, master, db_manager=None, empleado_id = None):
         super().__init__(master)
-        # Inicialización de atributos para evitar errores si no se establecen en otras funciones
         self.empleados_tree = None
         self.reporte_var = None
         self.content_frame = None
+        self.empleado_id = empleado_id
 
         self.master = master
         self.db = db_manager
@@ -98,189 +103,27 @@ class AdminDashboard(ttk.Frame):
         """Carga el widget correspondiente a la vista seleccionada."""
         self.limpiar_contenido()
 
-        # Título de la vista actual
-        ttk.Label(self.content_frame, text=vista, font=("Helvetica", 20, "bold"),
-                  foreground='#2D3748').pack(pady=(0, 25), anchor='w')
-
         if vista == "Gestionar Usuarios":
-            self.crear_panel_gestion_usuarios()
+            self.current_view = GestionEmpleadosFrame(self.content_frame, self)
 
         elif vista == "Gestionar Departamentos":
-            self.crear_panel_generico(
-                "Listado de Departamentos",
-                ["ID", "Nombre", "Gerente ID", "Teléfono"],
-                [
-                    (1, "Desarrollo Sostenible", 1, "555-0101"),
-                    (2, "Investigación y Desarrollo", 2, "555-0202"),
-                    (3, "Ventas", 4, "555-0303"),
-                ],
-                'Departamento'
-            )
+            self.current_view = GestionDepartamentosFrame(self.content_frame, self)
 
         elif vista == "Gestionar Proyectos":
-            self.crear_panel_generico(
-                "Proyectos Activos",
-                ["ID", "Nombre Proyecto", "Fecha Inicio", "Estado", "Líder ID"],
-                [
-                    (101, "Planta Solar Modular", "2024-01-01", "Activo", 1),
-                    (102, "Filtros de Agua Biológicos", "2024-03-20", "En Pausa", 3),
-                    (103, "Optimización de Residuos", "2024-09-15", "Activo", 5),
-                ],
-                'Proyecto'
-            )
+            self.current_view = GestionProyectosFrame(self.content_frame, self)
 
         elif vista == "Gestionar Tiempos":
-            self.crear_panel_tiempo()
+            self.current_view = GestionIngresosDeHorasTrabajadasFrame(self.content_frame, self, self.empleado_id)
 
         elif vista == "Generar Informes":
-            self.crear_panel_informes()
+            self.current_view = GeneracionDeInformes(self.content_frame, self, self.empleado_id)
+        elif vista == "Ver Asignaciones":
+            self.current_view = VistaProyectosAsignacionesFrame(self.content_frame, self)
 
-    def crear_panel_tiempo(self):
-        """Panel para la gestión y aprobación de Registros de Tiempo."""
-        ttk.Label(self.content_frame, text="Registros de Horas y Aprobación", font=("Helvetica", 14, 'bold')).pack(
-            pady=10, anchor='w')
+    def mostrar_vista_con_args(self, vista: str, **kwargs):
+        self.limpiar_contenido()
+        self.current_view = None
+        if vista == "Ver Asignaciones":
+            self.current_view = VistaProyectosAsignacionesFrame(self.content_frame, self, **kwargs)
 
-        info_frame = ttk.Frame(self.content_frame, padding="15", borderwidth=1, relief="solid")
-        info_frame.pack(fill='x', pady=10)
 
-        ttk.Label(info_frame,
-                  text="Aquí se listarán los registros de tiempo de todos los empleados. El administrador podrá revisarlos y aprobarlos, implementando la lógica de negocio y validación de horas (Clase RegistroTiempo).",
-                  wraplength=700).pack(pady=5)
-
-        ttk.Button(self.content_frame, text="📈 Ver Resumen de Horas", style='Action.TButton').pack(pady=15,
-                                                                                                   anchor='w')
-
-    def crear_panel_informes(self):
-        """Panel para la generación de informes."""
-        ttk.Label(self.content_frame, text="Exportación de Datos", font=("Helvetica", 14, 'bold')).pack(pady=10,
-                                                                                                        anchor='w')
-
-        reportes_frame = ttk.Frame(self.content_frame, padding="15")
-        reportes_frame.pack(fill='x', pady=10)
-
-        ttk.Label(reportes_frame, text="Selecciona el tipo de informe:", font=('Helvetica', 10, 'bold')).grid(row=0,
-                                                                                                              column=0,
-                                                                                                              sticky='w',
-                                                                                                              padx=10,
-                                                                                                              pady=5)
-
-        opciones = ["Informe de Salarios (Cifrado)", "Informe de Horas por Proyecto",
-                    "Listado de Empleados por Departamento"]
-        self.reporte_var = tk.StringVar(value=opciones[0])
-        reporte_combo = ttk.Combobox(reportes_frame, textvariable=self.reporte_var, values=opciones,
-                                     state='readonly', width=40)
-        reporte_combo.grid(row=0, column=1, padx=10, pady=5)
-
-        ttk.Button(reportes_frame, text="Generar PDF", style='Action.TButton').grid(row=1, column=0, padx=10,
-                                                                                    pady=15, sticky='w')
-        ttk.Button(reportes_frame, text="Exportar a Excel", style='Action.TButton').grid(row=1, column=1, padx=10,
-                                                                                         pady=15, sticky='w')
-
-        ttk.Label(self.content_frame,
-                  text="Recuerda: Los informes de datos sensibles (como salarios) deben usar cifrado seguro para cumplir con el requisito de 'Seguridad de Datos Sensibles'.",
-                  foreground='red', wraplength=700).pack(pady=10, anchor='w')
-
-    def crear_panel_generico(self, titulo_listado: str, columnas: list, datos_ejemplo: list, entidad: str):
-        """Función genérica para crear paneles de gestión (Deptos, Proyectos, etc.)."""
-
-        listado_frame = ttk.LabelFrame(self.content_frame, text=titulo_listado, padding="15",
-                                       style='Dashboard.TFrame')
-        listado_frame.pack(fill='both', expand=True, pady=10)
-
-        tree = ttk.Treeview(listado_frame, columns=columnas, show='headings', style='Treeview')
-
-        # Scrollbar (mejora visual)
-        scrollbar = ttk.Scrollbar(listado_frame, orient="vertical", command=tree.yview)
-        tree.configure(yscrollcommand=scrollbar.set)
-
-        scrollbar.pack(side='right', fill='y')
-        tree.pack(side='left', fill='both', expand=True)
-
-        # Definir encabezados
-        for col in columnas:
-            tree.heading(col, text=col)
-            tree.column(col, width=120, anchor=tk.CENTER)
-
-        # Poblar con datos simulados
-        for item in datos_ejemplo:
-            tree.insert('', tk.END, values=item)
-
-        # Botones de Acción (CRUD genérico)
-        botones_frame = ttk.Frame(self.content_frame, padding="5", style='Dashboard.TFrame')
-        botones_frame.pack(fill='x', pady=10)
-
-        ttk.Button(botones_frame, text=f"➕ Agregar {entidad}", style='Action.TButton').pack(side='left', padx=5)
-        ttk.Button(botones_frame, text=f"✏️ Editar {entidad}", style='Action.TButton').pack(side='left', padx=5)
-        ttk.Button(botones_frame, text=f"❌ Eliminar {entidad}", style='Action.TButton').pack(side='left', padx=5)
-
-    def crear_panel_gestion_usuarios(self):
-        """Crea la interfaz específica para gestionar Empleados/Usuarios."""
-
-        listado_frame = ttk.LabelFrame(self.content_frame, text="Empleados Registrados", padding="15",
-                                       style='Dashboard.TFrame')
-        listado_frame.pack(fill='both', expand=True, pady=10)
-
-        columnas = ("id", "nombre", "rol", "departamento", "email")
-        self.empleados_tree = ttk.Treeview(listado_frame, columns=columnas, show='headings', style='Treeview')
-
-        self.empleados_tree.heading("id", text="ID")
-        self.empleados_tree.heading("nombre", text="Nombre Completo")
-        self.empleados_tree.heading("rol", text="Rol")
-        self.empleados_tree.heading("departamento", text="Departamento")
-        self.empleados_tree.heading("email", text="Email")
-
-        self.empleados_tree.column("id", width=80, anchor=tk.CENTER)
-        self.empleados_tree.column("nombre", width=200, anchor=tk.W)
-        self.empleados_tree.column("rol", width=120, anchor=tk.CENTER)
-        self.empleados_tree.column("departamento", width=150, anchor=tk.CENTER)
-        self.empleados_tree.column("email", width=250, anchor=tk.W)
-
-        # Scrollbar y empaquetamiento final
-        scrollbar = ttk.Scrollbar(listado_frame, orient="vertical", command=self.empleados_tree.yview)
-        self.empleados_tree.configure(yscrollcommand=scrollbar.set)
-
-        scrollbar.pack(side='right', fill='y')
-        self.empleados_tree.pack(side='left', fill='both', expand=True)
-
-        botones_frame = ttk.Frame(self.content_frame, padding="5", style='Dashboard.TFrame')
-        botones_frame.pack(fill='x', pady=10)
-
-        ttk.Button(botones_frame, text="➕ Agregar Empleado", style='Action.TButton',
-                   command=self.abrir_formulario_crear).pack(side='left', padx=5)
-        ttk.Button(botones_frame, text="✏️ Editar Empleado", style='Action.TButton',
-                   command=self.abrir_formulario_editar).pack(side='left', padx=5)
-        ttk.Button(botones_frame, text="❌ Eliminar Empleado", style='Action.TButton',
-                   command=self.eliminar_empleado).pack(side='left', padx=5)
-
-        self.cargar_datos_empleados()
-
-    def cargar_datos_empleados(self):
-        self.empleados_tree.delete(*self.empleados_tree.get_children())
-
-        datos_empleados = buscar_informacion_de_los_empleados()
-
-        for item in datos_empleados:
-            self.empleados_tree.insert('', tk.END, values=item)
-
-    # Funciones CRUD (Mantienen la simulación por ahora)
-    def abrir_formulario_crear(self):
-        EmployeeForm(self.master, empleado_id=None, callback=self.cargar_datos_empleados)
-
-    def abrir_formulario_editar(self):
-        seleccion = self.empleados_tree.selection()
-        if seleccion:
-            empleado_id = self.empleados_tree.item(seleccion)['values'][0]
-            EmployeeForm(self.master, empleado_id=empleado_id, callback=self.cargar_datos_empleados)
-        else:
-            messagebox.showwarning("Advertencia", "Selecciona un empleado para editar.")
-
-    def eliminar_empleado(self):
-        seleccion = self.empleados_tree.selection()
-        if seleccion:
-            id_empleado = self.empleados_tree.item(seleccion)['values'][0]
-            if messagebox.askyesno("Confirmar Eliminación",
-                                   f"¿Estás seguro de que deseas eliminar al empleado ID {id_empleado}?"):
-                print(f"Simulando eliminación de empleado ID: {id_empleado}...")
-                self.cargar_datos_empleados()
-        else:
-            messagebox.showwarning("Advertencia", "Selecciona un empleado para eliminar.")

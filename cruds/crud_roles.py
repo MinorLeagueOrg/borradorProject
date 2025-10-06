@@ -19,3 +19,12 @@ def buscar_roles():
         return resultado
     except Exception as e:
         print(f"Error al buscar el roles: {e}")
+
+def buscar_rol_por_nombre(rol):
+    try:
+        sql = "SELECT * FROM rol WHERE nombre = %s"
+        datos = (rol,)
+        conexion.cursor.execute(sql, datos)
+        return conexion.cursor.fetchone()
+    except Exception as e:
+        print(f"Error al buscar el roles: {e}")

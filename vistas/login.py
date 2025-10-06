@@ -1,12 +1,11 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from cruds.crud_usuarios import buscar_usuario
-from utils.validar_contrasena import verificar_contrasena
+from utils.validar_contrasena import verificar_contrasena, hashear_contrasena
 from cruds.crud_empleado import buscar_empleado_por_usuario
 from cruds.crud_roles import buscar_rol
 from admin_dashboard import AdminDashboard
-
-
+from usuario_dashboard import UsuarioDashboard
 
 class LoginWindow(tk.Toplevel):
 
@@ -18,6 +17,7 @@ class LoginWindow(tk.Toplevel):
         self.title("Inicio de Sesión")
         self.geometry("400x250")
         self.resizable(False, False)
+        self.id_usuario = None
 
         style = ttk.Style()
         style.configure('TLabel', font=('Helvetica', 10))
@@ -65,25 +65,29 @@ class LoginWindow(tk.Toplevel):
         password = self.pass_entry.get()
 
         try:
-            usuario_buscado = buscar_usuario(username)
+            usuario_buscado = buscar_empleado_por_usuario(username)
+
             if usuario_buscado:
-                resultado = verificar_contrasena(password, usuario_buscado[2])
-                informacion_empleado = buscar_empleado_por_usuario(usuario_buscado[0])
-                rol_empleado = buscar_rol(informacion_empleado[7])
+                contrasena_almacenada = usuario_buscado[11]
+                self.id_usuario = usuario_buscado[0]
+
+
+                resultado = verificar_contrasena(password.encode('utf-8'), contrasena_almacenada)
+                rol_empleado = buscar_rol(usuario_buscado[7])
 
 
                 if resultado:
                     messagebox.showinfo("Login exitoso", f"Bienvenido!")
 
                     self.destroy()
-                    self.master.mostrar_ventana_principal(rol_empleado[1], username)
+                    self.master.mostrar_ventana_principal(rol_empleado[1], username, self.id_usuario)
                 else:
                     messagebox.showerror("Error al ingresar", "Contraseña incorrecta.")
             else:
                 messagebox.showerror("Error al ingresar", "Usuario no existe")
 
         except Exception as e:
-            messagebox.showerror("Error con la conexion de base de datos")
+            messagebox.showerror("Error!",e)
             print(f"Error al ingresar: {e}")
 
 
@@ -102,21 +106,18 @@ class AppGestionEmpresarial(tk.Tk):
         # Iniciar el flujo con la ventana de Login
         self.login_window = LoginWindow(self)
 
-    def mostrar_ventana_principal(self, rol: str, username: str):
+    def mostrar_ventana_principal(self, rol: str, username: str, id_usuario: int):
         self.deiconify()
 
         if self.current_window:
             self.current_window.destroy()
 
-        if rol == "admin":
+        if rol == "admin" or rol == "superadmin":
             self.title(f"Sistema de Gestión Empresarial - Administrador ({username})")
-            self.current_window = AdminDashboard(self)
+            self.current_window = AdminDashboard(self, empleado_id= id_usuario )
         elif rol == "usuario_general":
             # Vista de Empleado (pendiente de desarrollo)
-            self.current_window = ttk.Label(self,
-                                            text=f"Panel de Empleado para {username}\n(Funcionalidad en desarrollo)",
-                                            font=("Helvetica", 16))
-            self.current_window.pack(expand=True, fill='both')
+            self.current_window = UsuarioDashboard(self, empleado_id=id_usuario)
             self.title(f"Sistema de Gestión Empresarial - Empleado ({username})")
 
     def on_closing(self):

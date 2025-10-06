@@ -9,10 +9,10 @@ class Proyectos:
 
 
     def ingresar_nuevo_proyecto(self):
-        ingresar_proyecto(self.nombre, self.descripcion)
+        ingresar_proyecto(self.nombre, self.descripcion, self.fecha_inicio)
 
-    def editar_proyecto(self, nombre, descripcion, id_proyecto):
-        actualizar_proyecto(id_proyecto, nombre, descripcion)
+    def editar_proyecto(self, id_proyecto):
+        actualizar_proyecto(id_proyecto, self.nombre, self.descripcion, self.fecha_inicio)
 
     def eliminar_proyecto(self, id_proyecto):
         eliminar_proyecto(id_proyecto)

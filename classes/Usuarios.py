@@ -1,5 +1,5 @@
 from cruds.crud_usuarios import insertar_usuario, buscar_usuario
-from cruds.crud_empleado import ingresar_empleado
+from cruds.crud_empleado import ingresar_empleado, editar_empleado
 
 
 from .Personas import Personas
@@ -18,9 +18,12 @@ class Usuario(Personas):
         pass
 
     def crear_usuario(self):
-
-        ingresar_empleado(self.nombre, self.direccion, self.telefono, self.email, self.salario, self.rol, self.departamento,1, self.username, self.password)
+        try:
+            ingresar_empleado(self.nombre, self.direccion, self.telefono, self.email, self.salario, self.rol, self.departamento,1, self.username, self.password)
+        except Exception as e:
+            print(e)
         print("Usuario creado exitosamente")
+
 
     def obtener_id_usuario(self):
         id_usuario = buscar_usuario(self.nombre)
@@ -31,4 +34,7 @@ class Usuario(Personas):
     def crear_empleado(self, id_rol, id_departamento, id_usuario):
         ingresar_empleado(self.nombre, self.direccion, self.telefono, self.email, self.salario, id_rol, id_departamento, id_usuario, self.username, self.password)
         print("El empleado creado exitosamente")
+
+
+
 

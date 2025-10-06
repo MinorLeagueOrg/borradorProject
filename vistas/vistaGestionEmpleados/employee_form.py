@@ -1,12 +1,12 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from typing import Optional
-from cruds.crud_roles import buscar_roles
-from cruds.crud_departamentos import buscar_todos_los_departamentos
+from cruds.crud_roles import buscar_roles, buscar_rol_por_nombre
+from cruds.crud_departamentos import buscar_todos_los_departamentos, buscar_departamento, buscar_departamento_por_nombre
 from classes.Usuarios import Usuario
-from cruds.crud_empleado import buscar_empleado
+from cruds.crud_empleado import buscar_empleado, editar_empleado
+from utils.validar_contrasena import hashear_contrasena
 
-# NOTA: En la integración real, este formulario recibirá el DBManager y el objeto Usuario
 
 class EmployeeForm(tk.Toplevel):
     """Ventana emergente para crear o editar un Empleado."""
@@ -40,7 +40,6 @@ class EmployeeForm(tk.Toplevel):
         self.crear_widgets()
 
         if self.empleado_id is not None:
-            # Aquí iría la carga REAL de datos desde la DB
             self.cargar_datos_simulados(self.empleado_id)
 
     def crear_widgets(self):
@@ -54,17 +53,27 @@ class EmployeeForm(tk.Toplevel):
         main_frame.grid_columnconfigure(0, weight=0)  # Etiqueta fija
         main_frame.grid_columnconfigure(1, weight=1)  # Entrada expandible
 
+        if self.empleado_id is not None:
+
+            campos = [
+                ("Nombre Completo:", "nombre"),
+                ("Dirección:", "direccion"),
+                ("Teléfono:", "telefono"),
+                ("Email:", "email"),
+                ("Salario (ej. 65000.00):", "salario")
+            ]
+        else:
         # Campos de texto y entrada
-        campos = [
-            ("Nombre Completo:", "nombre"),
-            ("Dirección:", "direccion"),
-            ("Teléfono:", "telefono"),
-            ("Email:", "email"),
-            ("Salario (ej. 65000.00):", "salario"),
-            ("Fecha de Inicio (YYYY-MM-DD):", "fecha_de_inicio"),
-            ("Username (Login):", "username"),
-            ("Contraseña (solo en creación/cambio):", "contrasena")
-        ]
+            campos = [
+                ("Nombre Completo:", "nombre"),
+                ("Dirección:", "direccion"),
+                ("Teléfono:", "telefono"),
+                ("Email:", "email"),
+                ("Salario (ej. 65000.00):", "salario"),
+                ("Fecha de Inicio (YYYY-MM-DD):", "fecha_de_inicio"),
+                ("Username (Login):", "username"),
+                ("Contraseña:", "contrasena")
+            ]
 
         self.entries = {}
         row_num = 1
@@ -80,17 +89,18 @@ class EmployeeForm(tk.Toplevel):
                 entry.config(show="*")
 
             row_num += 1
+        if self.empleado_id is None:
 
         # Campos con Select (Combobox)
-        ttk.Label(main_frame, text="Rol:", width=30).grid(row=row_num, column=0, sticky="w", pady=7)
-        self.role_var = tk.StringVar()
-        data_roles = buscar_roles()
-        self.role_combo = ttk.Combobox(main_frame, textvariable=self.role_var,
-                                       values=data_roles,
-                                       state='readonly')
-        self.role_combo.grid(row=row_num, column=1, sticky="ew", pady=7)
-        self.role_combo.current(0)
-        row_num += 1
+            ttk.Label(main_frame, text="Rol:", width=30).grid(row=row_num, column=0, sticky="w", pady=7)
+            self.role_var = tk.StringVar()
+            data_roles = buscar_roles()
+            self.role_combo = ttk.Combobox(main_frame, textvariable=self.role_var,
+                                           values=data_roles,
+                                           state='readonly')
+            self.role_combo.grid(row=row_num, column=1, sticky="ew", pady=7)
+            self.role_combo.current(0)
+            row_num += 1
 
         ttk.Label(main_frame, text="Departamento:", width=30).grid(row=row_num, column=0, sticky="w", pady=7)
         self.depto_var = tk.StringVar()
@@ -104,11 +114,10 @@ class EmployeeForm(tk.Toplevel):
 
         # Botón Guardar (con estilo Accent)
         btn_guardar = ttk.Button(main_frame, text="Guardar Cambios" if self.empleado_id else "Crear Empleado",
-                                 command=self.guardar_empleado, style='Accent.TButton')
+                                 command=self.guardar_editar_empleado, style='Accent.TButton')
         btn_guardar.grid(row=row_num, column=0, columnspan=2, pady=30, sticky="n")
 
     def cargar_datos_simulados(self, empleado_id: int):
-        """Simula la carga de datos de un empleado para edición."""
         print(f"Cargando datos del empleado ID {empleado_id}...")
 
         datos_empleado = buscar_empleado(empleado_id)
@@ -130,25 +139,67 @@ class EmployeeForm(tk.Toplevel):
                     self.entries[key].delete(0, tk.END)
                     self.entries[key].insert(0, value)
 
-        self.role_var.set("1 - Administrador")
-        self.depto_var.set("104 - Gerencia")
 
     def guardar_empleado(self):
         """Valida y simula el guardado de los datos."""
         data = {key: entry.get() for key, entry in self.entries.items()}
+        departamento = self.depto_var.get()
 
-        # Requisito: Validación de Entradas Seguras
-        if not all([data['nombre'], data['email'], data['username'], data['salario']]):
-            messagebox.showerror("Error de Validación",
-                                 "Los campos Nombre, Email, Username y Salario son obligatorios.")
-            return
+        rol = self.role_var.get()
+        try:
+            departamento_limpio = departamento.strip('{}')\
 
-        # Lógica de persistencia REAL (Crear/Actualizar en DB) iría aquí (usando la clase Usuario y DBManager)
-        nuevo_usuario = Usuario(data['username'], data['contrasena'], data['salario'], data['fecha_de_inicio'], 1, data['nombre'], data['email'],data['telefono'], data['direccion'], 1, )
-        nuevo_usuario.crear_usuario()
+            id_departamento = buscar_departamento_por_nombre(departamento_limpio)
+
+            id_rol = buscar_rol_por_nombre(rol)
+            contrasena_segura = hashear_contrasena(data['contrasena'])
+
+            # Requisito: Validación de Entradas Seguras
+            if not all([data['nombre'], data['email'], data['username'], data['salario']]):
+                messagebox.showerror("Error de Validación",
+                                     "Los campos Nombre, Email, Username y Salario son obligatorios.")
+                return
+
+            # Lógica de persistencia REAL (Crear/Actualizar en DB) iría aquí (usando la clase Usuario y DBManager)
+            nuevo_usuario = Usuario(data['username'], contrasena_segura, data['salario'], data['fecha_de_inicio'], id_departamento[0], data['nombre'], data['email'],data['telefono'], data['direccion'], id_rol[0], )
+            nuevo_usuario.crear_usuario()
+            messagebox.showinfo("Exito!", "Usuario ingresado correctamente!")
+        except Exception as e:
+            messagebox.showerror("Error", f"Error: {e}")
+
+
+
 
 
         if self.callback:
             self.callback()  # Refresca el listado en el Dashboard
 
         self.destroy()
+
+    def actualizar_empleado(self):
+        data = {key: entry.get() for key, entry in self.entries.items()}
+        departamento = self.depto_var.get()
+        departamento_limpio = departamento.strip("{}")
+        rol = self.role_var.get()
+        id_departamento = buscar_departamento_por_nombre(departamento_limpio)
+        id_rol = buscar_rol_por_nombre(rol)
+
+        # Requisito: Validación de Entradas Seguras
+        if not all([data['nombre'], data['email'], data['salario']]):
+            messagebox.showerror("Error de Validación",
+                                 "Los campos Nombre, Email y Salario son obligatorios.")
+            return
+
+        editar_empleado(data['nombre'], data['direccion'],data['telefono'],data['email'], float(data['salario']), id_rol[0], id_departamento[0], self.empleado_id)
+        messagebox.showinfo("Listo", "Empleado actualizado correctamente!")
+
+        if self.callback:
+            self.callback()  # Refresca el listado en el Dashboard
+
+        self.destroy()
+    def guardar_editar_empleado(self):
+
+        if self.empleado_id:
+            self.actualizar_empleado()
+        else:
+            self.guardar_empleado()
