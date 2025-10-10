@@ -180,9 +180,7 @@ class EmployeeForm(tk.Toplevel):
         data = {key: entry.get() for key, entry in self.entries.items()}
         departamento = self.depto_var.get()
         departamento_limpio = departamento.strip("{}")
-        rol = self.role_var.get()
         id_departamento = buscar_departamento_por_nombre(departamento_limpio)
-        id_rol = buscar_rol_por_nombre(rol)
 
         # Requisito: Validación de Entradas Seguras
         if not all([data['nombre'], data['email'], data['salario']]):
@@ -190,7 +188,7 @@ class EmployeeForm(tk.Toplevel):
                                  "Los campos Nombre, Email y Salario son obligatorios.")
             return
 
-        editar_empleado(data['nombre'], data['direccion'],data['telefono'],data['email'], float(data['salario']), id_rol[0], id_departamento[0], self.empleado_id)
+        editar_empleado(data['nombre'], data['direccion'],data['telefono'],data['email'], float(data['salario']), id_departamento[0], self.empleado_id)
         messagebox.showinfo("Listo", "Empleado actualizado correctamente!")
 
         if self.callback:

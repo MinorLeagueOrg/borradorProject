@@ -13,17 +13,16 @@ def ingresar_empleado(nombre, direccion, numeroTel, correo, salario, id_rol, id_
         conexion.conexion.rollback()
         return TypeError
 
-def editar_empleado( nombre, direccion, numeroTel, correo, salario, id_rol, id_departamento, id):
+def editar_empleado( nombre, direccion, numeroTel, correo, salario, id_departamento, id):
     try:
         sql = ("UPDATE empleados SET nombre = %s, "
                "direccion = %s, "
                "telefono = %s, "
                "email = %s, "
                "salario = %s, "
-               "id_rol = %s, "
                "id_departamento = %s "
                "WHERE id_empleado = %s")
-        datos = (nombre, direccion, numeroTel, correo, salario, id_rol, id_departamento, id)
+        datos = (nombre, direccion, numeroTel, correo, salario, id_departamento, id)
         print(datos)
         conexion.cursor.execute(sql, datos)
         conexion.conexion.commit()

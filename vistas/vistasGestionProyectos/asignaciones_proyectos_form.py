@@ -58,7 +58,7 @@ class AsignacionForm(tk.Toplevel):
         data_proyectos = buscar_nombre_de_proyectos()
         self.proyecto_combo = ttk.Combobox(main_frame, textvariable=self.empleado_var,
                                        values=data_proyectos,
-                                       state='readonly')
+                                       state='disabled')
         self.proyecto_combo.grid(row=row_num, column=1, sticky="ew", pady=7)
         self.proyecto_combo.current(0)
         row_num += 1
