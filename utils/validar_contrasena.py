@@ -8,4 +8,5 @@ def hashear_contrasena(contrasena):
     return contrasena_hash.decode('utf-8')
 
 def verificar_contrasena(contrasena_ingresada, contrasena_almacenada):
-    return bcrypt.checkpw(contrasena_ingresada.encode('utf-8'), contrasena_almacenada.encode('utf-8'))
+
+    return bcrypt.checkpw(contrasena_ingresada, contrasena_almacenada.encode('utf-8'))
