@@ -7,6 +7,7 @@ from vistas.vistasGestionProyectos.gestion_proyectos import GestionProyectosFram
 from vistas.vistasGestionProyectos.vistas_asignaciones import VistaProyectosAsignacionesFrame
 from vistas.vistaIngresoDeTIempo.gestion_ingreso import GestionIngresosDeHorasTrabajadasFrame
 from vistas.vistaGestionInformes.vista_generacion_informes import GeneracionDeInformes
+from vistas.vistaGestionIndicadores.vista_generacion_indicadores import GestionConsultasIndicadoresFrame
 
 
 class AdminDashboard(ttk.Frame):
@@ -79,7 +80,8 @@ class AdminDashboard(ttk.Frame):
             ("🏢 Gestión de Departamentos", "Gestionar Departamentos"),
             ("🚀 Gestión de Proyectos", "Gestionar Proyectos"),
             ("⏱️ Registro de Tiempo", "Gestionar Tiempos"),
-            ("📊 Generación de Informes", "Generar Informes")
+            ("📊 Generación de Informes", "Generar Informes"),
+            ("📊 Consultas de indicadores", "Consultar Indicadores")
         ]
 
         btn_container = ttk.Frame(menu_frame, padding=5, style='Menu.TFrame')
@@ -119,6 +121,8 @@ class AdminDashboard(ttk.Frame):
             self.current_view = GeneracionDeInformes(self.content_frame, self, self.empleado_id)
         elif vista == "Ver Asignaciones":
             self.current_view = VistaProyectosAsignacionesFrame(self.content_frame, self)
+        elif vista == "Consultar Indicadores":
+            self.current_view =GestionConsultasIndicadoresFrame(self.content_frame, self, self.empleado_id)
 
     def mostrar_vista_con_args(self, vista: str, **kwargs):
         self.limpiar_contenido()

@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-from cruds.crud_empleado import buscar_todos_los_nombres_de_empleados, eliminar_empleado, buscar_empleado_por_nombre
+from cruds.crud_empleado import buscar_todos_los_nombres_de_empleados, buscar_empleado, buscar_empleado_por_nombre
 import tkinter as tk
 from tkinter import ttk, messagebox
 from classes.Informes import Informes
@@ -54,13 +54,11 @@ class GeneracionDeInformes(ttk.Frame):
     def generar_informe_pdf(self):
         nombre_empleado = self.empleados_var.get()
         nombre_empleado_limpio = nombre_empleado.strip("{}").strip()
-        print(nombre_empleado_limpio)
         data_empleado = buscar_empleado_por_nombre(nombre_empleado_limpio)
-        nuevo_informe = Informes(data_empleado[1],"PDF",datetime.now(),self.id_empleado )
-        datos = {
-            "Este es un ejemplo de informe" : "hola mundo",
-            "Este es otro ejemplo de informe" : "Adios mundo"
-        }
+        data_admin = buscar_empleado(self.id_empleado)
+        generado_por = data_admin[1]
+        nuevo_informe = Informes(data_empleado[1],"PDF",datetime.now(), nombre_empleado_limpio, generado_por )
+        datos = nuevo_informe.generar_datos(data_empleado[0])
         nuevo_informe.generar_informe_pdf(datos,"prueba_informe2.pdf")
         messagebox.showinfo("Listo", "Informe generado correctamente!")
 

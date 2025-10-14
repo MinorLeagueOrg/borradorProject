@@ -17,7 +17,7 @@ class GestionEmpleadosFrame(ttk.Frame):
                   font=("Helvetica", 16, "bold"), foreground='#2D3748').pack(pady=(0,25), anchor='w')
         columnas = ["ID", "Nombre", "Telefono","Email", "Fecha de inicio contrato." ]
         datos = buscar_informacion_de_los_empleados()
-        print(datos)
+        
 
         if datos:
             self.crear_panel_listado(columnas, datos, 'Empleados')

@@ -4,30 +4,32 @@ from datetime import datetime
 from typing import Optional, Any, Dict, Union
 from pathlib import Path
 import pandas as pd
-from cruds.crud_empleado import buscar_empleado_por_usuario
+from cruds.crud_empleado import buscar_empleado_por_nombre
 from cruds.crud_departamentos import buscar_departamento
+from cruds.crudGenerarInformes import buscar_datos_de_informe_por_id_empleado
 
 
 
 class Informes:
-    def __init__(self, nombre, tipo, fecha_generacion, generado_por):
+    def __init__(self, nombre, tipo, fecha_generacion, generado_por, user):
         self.nombre = nombre
         self.tipo = tipo
         self.fecha_generacion = fecha_generacion
         self.generado_por = generado_por
-        self.username = None
+        self.username = user
         self.departamento = None
         self.resolver_usuario(generado_por)
 
     def resolver_usuario(self, generado_por: Any):
         if isinstance(self.generado_por, str):
             try:
-                usuario = buscar_empleado_por_usuario(self.generado_por)
+                usuario = buscar_empleado_por_nombre(self.generado_por)
                 if usuario:
-                    self.nombre = usuario.get("nombre")
-                    id_departamento = usuario.get("id_departamento")
+                    self.nombre = usuario[1]
+                    id_departamento = usuario[8]
                     data_departamento = buscar_departamento(id_departamento)
-                    self.departamento = data_departamento.get("nombre")
+                    self.departamento = data_departamento[1]
+
             except Exception as e:
                 print(e)
 
@@ -89,7 +91,18 @@ class Informes:
             print(f"Error al generar el informe Excel: {e}")
             return False
 
+    def generar_datos(self, id_usuario: int):
+        tareas = buscar_datos_de_informe_por_id_empleado(id_usuario)
+        num_tarea = 1
+        output = {}
+        if tareas:
+            for tarea in tareas:
+                output[f"Descripcion tarea{num_tarea}"] = tarea[1]
+                output[f"El dia {tarea[0]}"] = f"En la tarea {num_tarea}"
+                output[f"Para el proyecto {tarea[2]}"] = f"{num_tarea}"
+                num_tarea += 1
 
-
-
-
+            return output
+        else:
+            output["El empleado no ha realizado ninguna tarea"] = ["You can do better"]
+            return output
