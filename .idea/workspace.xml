@@ -4,26 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37fa98e9-f820-49f7-90ca-01a980cadf90" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/SistemaEmpleados.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/conexion_mysql.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_departamentos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_empleado.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_modulos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_permisos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_proyectos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_registro_tiempos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_roles.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cruds/crud_usuarios.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/tabla.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/testingsql.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/validar_contrasena.py" afterDir="false" />
+    <list default="true" id="37fa98e9-f820-49f7-90ca-01a980cadf90" name="Changes" comment="Primer commit del borrador">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cruds/crud_proyectos.py" beforeDir="false" afterPath="$PROJECT_DIR$/cruds/crud_proyectos.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vistas/vistaGestionEmpleados/employee_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/vistas/vistaGestionEmpleados/employee_form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vistas/vistaGestionIndicadores/vista_generacion_indicadores.py" beforeDir="false" afterPath="$PROJECT_DIR$/vistas/vistaGestionIndicadores/vista_generacion_indicadores.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vistas/vistaIngresoDeTIempo/ingreso_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/vistas/vistaIngresoDeTIempo/ingreso_form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vistas/vistasGestionProyectos/asignaciones_proyectos_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/vistas/vistasGestionProyectos/asignaciones_proyectos_form.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,10 +27,25 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;diomedesatc&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/MinorLeagueOrg/borradorProject.git&quot;,
+    &quot;accountId&quot;: &quot;abb7630e-fd05-45e0-a0bf-e32e804026e3&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
   <component name="ProjectId" id="33Q5K4TyBUXfXJwPDbTaiwOxJ5H" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -52,11 +54,16 @@
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.crud_usuarios.executor&quot;: &quot;Run&quot;,
+    &quot;Python.employee_form.executor&quot;: &quot;Run&quot;,
+    &quot;Python.ingreso_form.executor&quot;: &quot;Run&quot;,
+    &quot;Python.login.executor&quot;: &quot;Run&quot;,
     &quot;Python.testingsql.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vista_generacion_indicadores.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vistas_asignaciones.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/diome/PycharmProjects/SistemaEmpleados/utils&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/diome/PycharmProjects/SistemaEmpleados/vistas/vistaGestionIndicadores&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -67,6 +74,10 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\diome\PycharmProjects\SistemaEmpleados\vistas\vistaGestionIndicadores" />
+      <recent name="C:\Users\diome\PycharmProjects\SistemaEmpleados" />
+      <recent name="C:\Users\diome\PycharmProjects\SistemaEmpleados\vistas\vistaIngresoDeTIempo" />
+      <recent name="C:\Users\diome\PycharmProjects\SistemaEmpleados\vistas\vistaGestionEmpleados" />
       <recent name="C:\Users\diome\PycharmProjects\SistemaEmpleados\utils" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -92,15 +103,97 @@
       <workItem from="1759236389317" duration="11405000" />
       <workItem from="1759316187507" duration="6716000" />
       <workItem from="1759334367269" duration="2024000" />
-      <workItem from="1759375031096" duration="465000" />
+      <workItem from="1759375031096" duration="1802000" />
+      <workItem from="1759436010572" duration="30649000" />
+      <workItem from="1759576075284" duration="2662000" />
+      <workItem from="1759587849348" duration="4464000" />
+      <workItem from="1759592730498" duration="24815000" />
+      <workItem from="1759674675673" duration="37376000" />
+      <workItem from="1759931126360" duration="1541000" />
+      <workItem from="1760103338414" duration="498000" />
+      <workItem from="1760375074046" duration="6543000" />
+      <workItem from="1760382804013" duration="7979000" />
+      <workItem from="1760459660654" duration="706000" />
+      <workItem from="1760544242498" duration="754000" />
+      <workItem from="1760980305389" duration="10107000" />
+      <workItem from="1761584919752" duration="1116000" />
+      <workItem from="1761588785036" duration="1623000" />
+      <workItem from="1761591029661" duration="229000" />
+      <workItem from="1762093057010" duration="2919000" />
     </task>
+    <task id="LOCAL-00001" summary="Primer commit del borrador">
+      <option name="closed" value="true" />
+      <created>1759375551802</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1759375551802</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="User">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="*" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Primer commit del borrador" />
+    <option name="LAST_COMMIT_MESSAGE" value="Primer commit del borrador" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/vistas/vistaIngresoDeTIempo/gestion_ingreso.py</url>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/SistemaEmpleados$crud_usuarios.coverage" NAME="crud_usuarios Coverage Results" MODIFIED="1759286096596" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/cruds" />
-    <SUITE FILE_PATH="coverage/SistemaEmpleados$testingsql.coverage" NAME="testingsql Coverage Results" MODIFIED="1759323120852" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$ingreso_form.coverage" NAME="ingreso_form Coverage Results" MODIFIED="1760983818132" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/vistas/vistaIngresoDeTIempo" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$login.coverage" NAME="login Coverage Results" MODIFIED="1762112429097" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/vistas" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$crud_usuarios.coverage" NAME="crud_usuarios Coverage Results" MODIFIED="1759442111635" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/cruds" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$employee_form.coverage" NAME="employee_form Coverage Results" MODIFIED="1759463157438" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/vistas" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$vistas_asignaciones.coverage" NAME="vistas_asignaciones Coverage Results" MODIFIED="1759718223421" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/vistas/vistasGestionProyectos" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$testingsql.coverage" NAME="testingsql Coverage Results" MODIFIED="1759448348393" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
+    <SUITE FILE_PATH="coverage/SistemaEmpleados$vista_generacion_indicadores.coverage" NAME="vista_generacion_indicadores Coverage Results" MODIFIED="1760984985101" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/vistas/vistaGestionIndicadores" />
   </component>
 </project>

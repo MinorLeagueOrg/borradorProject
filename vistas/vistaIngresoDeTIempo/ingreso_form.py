@@ -93,13 +93,10 @@ class IngresoForm(tk.Toplevel):
         """Valida y simula el guardado de los datos."""
         data = {key: entry.get() for key, entry in self.entries.items()}
         nombre_proyecto = self.proyecto_var.get()
-        print(nombre_proyecto)
         nombre_proyecto_limpio = nombre_proyecto.strip("{}")
-        print(nombre_proyecto_limpio)
 
         try:
             datos_proyecto = buscar_proyecto_por_nombre(nombre_proyecto_limpio)
-            print(datos_proyecto)
             ingresar_registro_de_tiempo(data['fecha'], data['horas'], data['descripcion'], self.empleado_id, datos_proyecto[0])
             messagebox.showinfo("Exito", "Horas ingresadas correctamente!")
 
@@ -115,6 +112,6 @@ class IngresoForm(tk.Toplevel):
 
 
         if self.callback:
-            self.callback()  # Refresca el listado en el Dashboard
+            self.callback()
 
         self.destroy()

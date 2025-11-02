@@ -143,6 +143,7 @@ class EmployeeForm(tk.Toplevel):
     def guardar_empleado(self):
         """Valida y simula el guardado de los datos."""
         data = {key: entry.get() for key, entry in self.entries.items()}
+        print(data)
         departamento = self.depto_var.get()
 
         rol = self.role_var.get()

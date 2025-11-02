@@ -58,6 +58,7 @@ def asignar_proyecto(id_empleado, id_proyecto):
     except Exception as e:
         print(f"Error al asignar el proyecto: {e}")
         conexion.conexion.rollback()
+        raise TypeError("Error... el empleado ya pertenece a este proyecto.")
 
 def desasignar_proyecto(id_asignacion):
     try:

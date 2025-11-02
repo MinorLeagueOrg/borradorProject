@@ -1,8 +1,13 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+
+import tkcalendar
+
 from cruds.crud_empleado import buscar_empleado
 from cruds.crud_consultas_indicadores import insertar_consulta_indicador, buscar_todas_las_consultas
 import requests
+from datetime import datetime
+from tkcalendar import Calendar, DateEntry
 
 
 class GestionConsultasIndicadoresFrame(ttk.Frame):
@@ -10,9 +15,12 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
         super().__init__(master, padding="10")
         self.controller = controller
         self.pack(fill='both', expand=True)
-        self.indicador_var = tk.StringVar(self)
         self.usuario = buscar_empleado(usuario)
+        self.indicador_var = tk.StringVar(self)
         self.indicador_combo = None
+        self.fecha_var = tk.StringVar(self)
+        self.fecha_combo = None
+        self.calendario = None
         self.consultas_tree = None
         self.crear_widgets()
 
@@ -31,6 +39,7 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
             (2, "2025-10-11", "Dólar", "Ana Gómez"),
         ]
 
+
         self.crear_panel_control()  # Llamada para crear el Combobox y Botón
         self.crear_panel_listado(columnas, datos, 'Consulta')
 
@@ -44,6 +53,7 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
                                                                                                padx=(0, 10))
 
         datosIndicadores = ["uf", "ivp", "dolar", "euro", "ipc", "utm"]
+        #fechas_indicador = self.buscar_fechas_indicador()
 
         # Crear Combobox
         self.indicador_combo = ttk.Combobox(
@@ -53,9 +63,32 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
             state='readonly',
             width=20
         )
+
         # El Combobox usa pack dentro del control_frame
         self.indicador_combo.pack(side='left', padx=5)
-        self.indicador_combo.set(datosIndicadores[0])  # Usar .set() en lugar de .current() con StringVar
+        self.indicador_combo.set(datosIndicadores[0])
+
+        #self.indicador_combo.bind("<<ComboboxSelected>>", self.actualizar_fecha)
+
+
+        #fechas_indicadores = self.buscar_fechas_indicador()
+        ttk.Label(control_frame, text="Seleccionar Fecha:").pack(side='left',
+                                                                                               padx=(0, 10))
+        self.calendario = DateEntry(control_frame,selectmode='day', maxdate=datetime.today(), date_pattern='dd-mm-yyyy')
+        self.calendario.pack(side='left', padx=5)
+        #self.fecha_combo = ttk.Combobox(
+        #    control_frame,
+        #    textvariable=self.fecha_var,
+        #    state='readonly',
+        #    values=fechas_indicadores,
+        #    width=20
+        #)
+
+        #self.fecha_combo.pack(side='left', padx=5)
+
+        #if fechas_indicadores:
+        #    self.fecha_combo.set(fechas_indicadores[0])
+
 
         # Botón de búsqueda
         ttk.Button(
@@ -107,8 +140,11 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
     def buscar_indicador(self):
         # El indicador seleccionado se obtiene de la StringVar
         indicador_seleccionado = self.indicador_var.get()
+        #fecha_seleccionada = self.fecha_var.get()
+        print(self.calendario.get())
 
-        url = f"https://mindicador.cl/api/{indicador_seleccionado}"
+
+        url = f"https://mindicador.cl/api/{indicador_seleccionado}/{self.calendario.get()}"
         try:
              response = requests.get(url)
              data = response.json()
@@ -117,6 +153,41 @@ class GestionConsultasIndicadoresFrame(ttk.Frame):
              messagebox.showinfo(title="Indicador", message=datos)
 
              insertar_consulta_indicador(data['serie'][0]['fecha'],data['nombre'],self.usuario[0],float(data['serie'][0]['valor']) )
+
              self.cargar_datos_consultas()
         except Exception as e:
              messagebox.showerror("Error de API", f"No se pudo obtener el indicador. Error: {e}")
+
+    def buscar_fechas_indicador(self):
+        indicador = self.indicador_var.get()
+        url = f'https://mindicador.cl/api/{indicador}'
+
+        try:
+            response = requests.get(url)
+            data = response.json()
+            messagebox.showinfo("datos", data)
+            respuesta = []
+            for item in data['serie']:
+                fecha_iso = item['fecha']
+                print(fecha_iso)
+                respuesta.append(fecha_iso)
+
+            return respuesta
+
+        except Exception as e:
+            messagebox.showerror("Error de API", f"No se pudo obtener el indicador. Error: {e}")
+
+
+    def actualizar_fecha(self, event):
+        try:
+            nuevas_fechas = self.buscar_fechas_indicador()
+            self.fecha_combo['values'] = nuevas_fechas
+
+            if nuevas_fechas:
+                self.fecha_combo.set(nuevas_fechas[0])
+            else:
+                self.fecha_combo.set("No hay fechas")
+        except Exception as e:
+            messagebox.showerror("Error de Actualización", f"No se pudieron cargar las fechas para el indicador: {e}")
+            self.fecha_combo['values'] = []
+            self.fecha_combo.set("Error de carga")

@@ -91,7 +91,7 @@ class AsignacionForm(tk.Toplevel):
             except Exception as e:
                 messagebox.showerror("Error", e)
 
-            respuesta = messagebox.askyesno("Asignar proyecto", "Deseas asignar otro proyecto a un empleado?")
+            respuesta = messagebox.askyesno("Asignar proyecto", "Deseas asignar otro empleado a este proyecto?")
             if not respuesta:
                 self.destroy()
 
