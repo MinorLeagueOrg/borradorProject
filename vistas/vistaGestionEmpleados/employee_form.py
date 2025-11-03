@@ -6,6 +6,8 @@ from cruds.crud_departamentos import buscar_todos_los_departamentos, buscar_depa
 from classes.Usuarios import Usuario
 from cruds.crud_empleado import buscar_empleado, editar_empleado
 from utils.validar_contrasena import hashear_contrasena
+from datetime import datetime
+from tkcalendar import Calendar, DateEntry
 
 
 class EmployeeForm(tk.Toplevel):
@@ -21,6 +23,9 @@ class EmployeeForm(tk.Toplevel):
         self.master = master
         self.empleado_id = empleado_id
         self.callback = callback
+        self.fecha_var = tk.StringVar(self)
+        self.fecha_combo = None
+        self.calendario = None
 
         self.title_text = "Crear Nuevo Empleado" if empleado_id is None else f"Editar Empleado ID: {empleado_id}"
         self.title(self.title_text)
@@ -70,7 +75,7 @@ class EmployeeForm(tk.Toplevel):
                 ("Teléfono:", "telefono"),
                 ("Email:", "email"),
                 ("Salario (ej. 65000.00):", "salario"),
-                ("Fecha de Inicio (YYYY-MM-DD):", "fecha_de_inicio"),
+                #("Fecha de Inicio (YYYY-MM-DD):", "fecha_de_inicio"),
                 ("Username (Login):", "username"),
                 ("Contraseña:", "contrasena")
             ]
@@ -90,6 +95,12 @@ class EmployeeForm(tk.Toplevel):
 
             row_num += 1
         if self.empleado_id is None:
+            ttk.Label(main_frame, text="Fecha de Inicio:", width=30).grid(row=row_num, column=0, sticky="w", pady=7)
+
+            self.calendario = DateEntry(main_frame, selectmode='day', maxdate=datetime.today(), date_pattern='yyyy-mm-dd')  # Ajustes de estilo opcionales
+
+            self.calendario.grid(row=row_num, column=1, sticky="ew", pady=7)
+            row_num += 1
 
         # Campos con Select (Combobox)
             ttk.Label(main_frame, text="Rol:", width=30).grid(row=row_num, column=0, sticky="w", pady=7)
@@ -111,6 +122,7 @@ class EmployeeForm(tk.Toplevel):
         self.depto_combo.grid(row=row_num, column=1, sticky="ew", pady=7)
         self.depto_combo.current(0)
         row_num += 1
+
 
         # Botón Guardar (con estilo Accent)
         btn_guardar = ttk.Button(main_frame, text="Guardar Cambios" if self.empleado_id else "Crear Empleado",
@@ -143,7 +155,6 @@ class EmployeeForm(tk.Toplevel):
     def guardar_empleado(self):
         """Valida y simula el guardado de los datos."""
         data = {key: entry.get() for key, entry in self.entries.items()}
-        print(data)
         departamento = self.depto_var.get()
 
         rol = self.role_var.get()
@@ -154,6 +165,8 @@ class EmployeeForm(tk.Toplevel):
 
             id_rol = buscar_rol_por_nombre(rol)
             contrasena_segura = hashear_contrasena(data['contrasena'])
+            salario_seguro = hashear_contrasena(data['salario'])
+
 
             # Requisito: Validación de Entradas Seguras
             if not all([data['nombre'], data['email'], data['username'], data['salario']]):
@@ -162,7 +175,7 @@ class EmployeeForm(tk.Toplevel):
                 return
 
             # Lógica de persistencia REAL (Crear/Actualizar en DB) iría aquí (usando la clase Usuario y DBManager)
-            nuevo_usuario = Usuario(data['username'], contrasena_segura, data['salario'], data['fecha_de_inicio'], id_departamento[0], data['nombre'], data['email'],data['telefono'], data['direccion'], id_rol[0], )
+            nuevo_usuario = Usuario(data['username'], contrasena_segura, salario_seguro, self.calendario.get(), id_departamento[0], data['nombre'], data['email'],data['telefono'], data['direccion'], id_rol[0], )
             nuevo_usuario.crear_usuario()
             messagebox.showinfo("Exito!", "Usuario ingresado correctamente!")
         except Exception as e:

@@ -3,6 +3,7 @@ from tkinter import ttk, messagebox
 from cruds.crud_empleado import buscar_informacion_de_los_empleados
 from vistas.vistaGestionEmpleados.gestion_empleados import GestionEmpleadosFrame
 from vistas.vistaGestionDepartamento.gestion_departamentos import GestionDepartamentosFrame
+from vistas.vistaGestionIndicadores.vista_generacion_indicadores import GestionConsultasIndicadoresFrame
 from vistas.vistasGestionProyectos.gestion_proyectos import GestionProyectosFrame
 from vistas.vistasGestionProyectos.vistas_asignaciones import VistaProyectosAsignacionesFrame
 from vistas.vistaIngresoDeTIempo.gestion_ingreso import GestionIngresosDeHorasTrabajadasFrame
@@ -75,7 +76,8 @@ class UsuarioDashboard(ttk.Frame):
                   foreground='#48BB78', background='#2D3748').pack(pady=(20, 10), fill='x', padx=10)
 
         botones = [
-            ("⏱️ Registro de Tiempo", "Gestionar Tiempos")
+            ("⏱️ Registro de Tiempo", "Gestionar Tiempos"),
+            ("📊 Consultas de indicadores", "Consultar Indicadores")
         ]
 
         btn_container = ttk.Frame(menu_frame, padding=5, style='Menu.TFrame')
@@ -115,6 +117,9 @@ class UsuarioDashboard(ttk.Frame):
             self.current_view = GeneracionDeInformes(self.content_frame, self, self.empleado_id)
         elif vista == "Ver Asignaciones":
             self.current_view = VistaProyectosAsignacionesFrame(self.content_frame, self)
+
+        elif vista == "Consultar Indicadores":
+            self.current_view =GestionConsultasIndicadoresFrame(self.content_frame, self, self.empleado_id)
 
     def mostrar_vista_con_args(self, vista: str, **kwargs):
         self.limpiar_contenido()

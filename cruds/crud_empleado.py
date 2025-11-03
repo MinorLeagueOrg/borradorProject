@@ -1,17 +1,17 @@
 from .conexion_mysql import ConexionMySQL
 conexion = ConexionMySQL()
 
-def ingresar_empleado(nombre, direccion, numeroTel, correo, salario, id_rol, id_departamento, id_usuario, usuario, contrasena):
+def ingresar_empleado(nombre, direccion, numeroTel, correo,fecha_inicio, salario, id_rol, id_departamento, id_usuario, usuario, contrasena):
     try:
-        sql = ("INSERT INTO empleados(nombre, direccion, telefono, email, salario, id_rol, id_departamento, "
-               "id_usuario, usuario, contrasena) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
-        datos = (nombre, direccion, numeroTel, correo, salario, id_rol,id_departamento, id_usuario, usuario, contrasena)
+        sql = ("INSERT INTO empleados(nombre, direccion, telefono, email,fecha_de_inicio, salario, id_rol, id_departamento, "
+               "id_usuario, usuario, contrasena) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+        datos = (nombre, direccion, numeroTel, correo,fecha_inicio, salario, id_rol,id_departamento, id_usuario, usuario, contrasena)
         conexion.cursor.execute(sql, datos)
         conexion.conexion.commit()
     except Exception as e:
-        print(f"Error al insertar el empleado: {e}")
         conexion.conexion.rollback()
-        return TypeError
+        raise TypeError(f"Error al insertar el empleado: {e}")
+
 
 def editar_empleado( nombre, direccion, numeroTel, correo, salario, id_departamento, id):
     try:

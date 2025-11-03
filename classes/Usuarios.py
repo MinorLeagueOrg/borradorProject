@@ -19,7 +19,8 @@ class Usuario(Personas):
 
     def crear_usuario(self):
         try:
-            ingresar_empleado(self.nombre, self.direccion, self.telefono, self.email, self.salario, self.rol, self.departamento,1, self.username, self.password)
+            print(self.fecha_inicio)
+            ingresar_empleado(self.nombre, self.direccion, self.telefono, self.email, self.fecha_inicio, self.salario, self.rol, self.departamento,1, self.username, self.password)
         except Exception as e:
             print(e)
         print("Usuario creado exitosamente")
